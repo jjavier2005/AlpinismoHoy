@@ -48,3 +48,7 @@ Se plantea realizar una ficha de seguridad especifica para Peña Jaén, que deta
 
 ## Configuración adicional
 Puede verse en detalle la configuración adicional de este proyecto en: [Ver detalles de configuración](configuracion.md)
+
+## Automatización
+
+Se va a incorporar la gestión de las dependencias y la comprobación de manera automática de la sintaxis.
