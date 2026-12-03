@@ -52,3 +52,5 @@ Puede verse en detalle la configuración adicional de este proyecto en: [Ver det
 ## Automatización
 
 Se va a incorporar la gestión de las dependencias y la comprobación de manera automática de la sintaxis.
+
+Para llevar a cabo esto se usará un Makefile con 'make check'.
