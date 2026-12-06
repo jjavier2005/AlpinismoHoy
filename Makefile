@@ -1,0 +1,6 @@
+.PHONY: check
+
+check:
+	go mod tidy -diff
+	go vet ./...
+	go test ./...

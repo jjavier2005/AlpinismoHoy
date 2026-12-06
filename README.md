@@ -51,6 +51,24 @@ Puede verse en detalle la configuración adicional de este proyecto en: [Ver det
 
 ## Automatización
 
-Se va a incorporar la gestión de las dependencias y la comprobación de manera automática de la sintaxis.
+Se ha llevado a cabo una comprobación local con make check y su ejecucón autmática en los pull request con un workflow. 
 
-Para llevar a cabo esto se usará un Makefile con 'make check'.
+### Dependencias.
+
+Se gestionan con go. Concretamente en el archivo [go.mod](./go.mod) se incluyen las dependencias que necesita el código. Esto a su vez se compruba en el [makefile](./Makefile) con `go mod tidy -diff`, otra herramienta de go que nos permite comprobar si alguna de las dependencias que el código usa no esta bien incluida en [go.mod](./go.mod).
+
+### Errores probables y testing.
+
+Se usan también las herramientas `go test` y `go vet`. Estas herramientas propias de go nos permiten realizar testing y comprobación de errores estadísticos comunes. Concretamente `go test` comprueba la compilación y los test definidos con _test.go y la librería testing. Esta opción es interesante por que me permitirá a futuro llevar a cabo tests sin mayores complicaciones. Por su parte, `go vet` revisa el código del paquete y comprueba que no haya ningún error que el compilador puede pasar por alto.
+
+### Elección.
+
+Se ha llevado a cabo la elección de las herramientas mencionadas por que al ser proporcionadas por el propio go facilitan la automatización y además representan una utilidad considerable que a futuro cubre los puntos necesarios en el proyecto y permite añadir las funcionalidades que se vayan requiriendo.
+
+### Instrucciones.
+
+Ejecuta `make check` o `make` desde la raíz con Go y GNU Make disponibles. El objetivo comprueba las dependencias del módulo, ejecuta el análisis estático y compila el código antes de ejecutar las pruebas disponibles.
+
+Si GNU Make está instalado como `mingw32-make` en Windows, usa `mingw32-make check`.
+
+GitHub Actions ejecuta `make check` al abrir o actualizar un pull request. El flujo usa la versión de Go declarada en `go.mod`.
