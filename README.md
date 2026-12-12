@@ -129,5 +129,58 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 mage -version
 ```
 
+### Resultados de la comparación
 
-GitHub Actions ejecuta `make check` al abrir o actualizar un pull request. El flujo usa la versión de Go declarada en `go.mod`.
+Tras realizar las pruebas con los cuatro gestores de tareas, se han obtenido los siguientes resultados:
+
+#### Tiempo de ejecución
+
+Para medir el rendimiento se ha utilizado Hyperfine, realizando 30 ejecuciones de las tarea `check` y `verify` y 5 ejecuciones previas de calentamiento por cada herramienta.
+
+GNU Make ha obtenido el menor tiempo medio de ejecución en `check` (1,631 segundos), seguido de Just (1,654 segundos). La diferencia entre ambos es prácticamente despreciable. Por otro lado, Task y Mage presentan tiempos de ejecución considerablemente superiores, de 3,544 y 5,420 segundos respectivamente.
+
+En el caso de `verify` ha sido Just.
+
+| Command | Mean [s] | Min [s] | Max [s] | Relative |
+|:---|---:|---:|---:|---:|
+| `make check` | 1.631 ± 0.194 | 1.407 | 2.061 | 1.00 |
+| `task check` | 3.544 ± 0.763 | 2.969 | 6.191 | 2.17 ± 0.53 |
+| `just check` | 1.654 ± 0.151 | 1.430 | 2.214 | 1.01 ± 0.15 |
+| `mage check` | 5.420 ± 0.305 | 4.863 | 6.079 | 3.32 ± 0.44 |
+
+| Command | Mean [s] | Min [s] | Max [s] | Relative |
+|:---|---:|---:|---:|---:|
+| `make verify` | 8.374 ± 0.995 | 6.927 | 10.974 | 1.13 ± 0.14 |
+| `task verify` | 9.331 ± 0.508 | 8.724 | 10.916 | 1.26 ± 0.08 |
+| `just verify` | 7.435 ± 0.263 | 7.074 | 8.121 | 1.00 |
+| `mage verify` | 11.981 ± 0.896 | 10.786 | 14.302 | 1.61 ± 0.13 |
+
+[Captura de los resultados](docs/capturas/benchmark-check.png)
+
+#### Tamaño del ejecutable
+
+Se ha comparado el tamaño de los ejecutables de cada herramienta, ya que interesa reducir el espacio ocupado por las dependencias del proyecto, especialmente de cara al futuro uso de contenedores.
+
+Make tiene el ejecutable más pequeño de todos. 
+
+[Tamaños de los ejecutables](docs/capturas/tamano.png)
+
+#### Líneas de configuración
+
+Se ha comparado el número de líneas no vacías necesarias para implementar las mismas tareas en los cuatro gestores.
+
+Just y make ganan con resultados muy parecidos (11 y 12).
+
+Just permite definir las tareas de forma sencilla y concisa, sin necesidad de utilizar declaraciones adicionales como `.PHONY` en Make. Por otro lado, Task necesita una estructura YAML y Mage requiere definir las tareas mediante funciones de Go.
+
+#### Gestión de errores
+
+Se ha introducido un error sintáctico en un archivo Go para comprobar que los gestores son capaces de detectar y comunicar los errores producidos durante la ejecución de la tarea `check`.
+
+### Elección del gestor de tareas
+
+Finalmente, se ha decidido escoger **make** como gestor de tareas para AlpinismoHoy. Aunque just presenta un tiempo de ejecución ligeramente inferior, la diferencia es mínima y make permite definir las tareas mediante una sintaxis sencilla y con un ejecutable más pequeño.
+
+Make se adapta perfectamente a las necesidades actuales del proyecto.
+
+Ejecuta `make check` o `make verify` para ejecutar las comprobaciones acutomaticas.

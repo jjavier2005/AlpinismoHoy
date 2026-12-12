@@ -3,4 +3,4 @@ entidad: internal/alpinismo/boletin.go
 
 automatizar:
   fichero: Makefile
-  orden: make
+  orden: make verify
