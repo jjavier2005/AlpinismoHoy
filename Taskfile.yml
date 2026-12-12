@@ -1,0 +1,34 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task: check
+
+  check:
+    cmds:
+      - gofmt -e -l .
+
+  build:
+    cmds:
+      - go build ./...
+
+  vet:
+    cmds:
+      - go vet ./...
+
+  test:
+    cmds:
+      - go test ./...
+
+  deps:
+    cmds:
+      - go mod tidy -diff
+
+  verify:
+    cmds:
+      - task: check
+      - task: build
+      - task: vet
+      - task: test
+      - task: deps

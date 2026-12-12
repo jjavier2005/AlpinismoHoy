@@ -86,10 +86,47 @@ sudo apt install -y hyperfine time
 ```
 ### Instalación de los task managers.
 
+Los instalaremos midiendo su tiempo de instalación, aunque no es una medida relevante por que todos son muy parecidos y bajos.
+
 #### GNU Make.
 ```bash
 sudo -v
 /usr/bin/time -p sudo apt install -y make
+```
+#### Task
+
+Un gestor de tareas escrito en Go que permite automatizar comandos mediante un yaml.
+
+A partir de go:
+```bash
+/usr/bin/time -p go install github.com/go-task/task/v3/cmd/task@latest
+
+#Luego añadimos el directorio de ejecutables de go al path de nuestra terminal:
+export PATH="$PATH:$(go env GOPATH)/bin"
+
+task --version
+```
+
+#### Just
+
+Un gestor de comandos escrito en rust, está inspirado en Make.
+
+```bash
+/usr/bin/time -p sudo apt install -y just
+just --version
+```
+
+#### Mage
+
+Es otro gestor de tareas escrito en Go, que permite definir las tareas usando als funciones de Go.
+
+```bash
+/usr/bin/time -p go install github.com/magefile/mage@latest
+
+#Añadir los ejecutables de Go al PATH:
+export PATH="$PATH:$(go env GOPATH)/bin"
+
+mage -version
 ```
 
 
