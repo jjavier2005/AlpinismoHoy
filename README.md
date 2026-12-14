@@ -179,8 +179,6 @@ Se ha introducido un error sintáctico en un archivo Go para comprobar que los g
 
 ### Elección del gestor de tareas
 
-Finalmente, se ha decidido escoger **make** como gestor de tareas para AlpinismoHoy. Aunque just presenta un tiempo de ejecución ligeramente inferior, la diferencia es mínima y make permite definir las tareas mediante una sintaxis sencilla y con un ejecutable más pequeño.
+Finalmente, se ha decidido escoger **make** como gestor de tareas para AlpinismoHoy. Aunque just presenta un tiempo de ejecución ligeramente inferior, la diferencia es mínima y make permite definir las tareas mediante una sintaxis sencilla y con un ejecutable más pequeño que es apropiado para las necesidades del proyecto..
 
-Make se adapta perfectamente a las necesidades actuales del proyecto.
-
-Ejecuta `make check` o `make verify` para ejecutar las comprobaciones acutomaticas.
+Ejecuta `make check` para comprobación sintáctica o `make verify` para ejecutar todas las comprobaciones acutomaticas descritas.
