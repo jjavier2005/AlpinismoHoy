@@ -115,7 +115,7 @@ hyperfine --warmup 5 --runs 30 --export-markdown "/tmp/benchmark-verify.md" \
   'make verify' 'task verify' 'just verify' 'tusk verify'
 ```
 
-En `check`, Just ha obtenido el menor tiempo medio (1,055 s), seguido de Make (1,211 s), Tusk (1,292 s) y Task (2,643 s). Hyperfine ha detectado valores atípicos en las ejecuciones de Make, con un máximo de 2,176 s.
+En `check`, Just ha obtenido el menor tiempo medio (1,055 s), seguido de Make (1,211 s), Tusk (1,292 s) y Task (2,643 s). Hyperfine ha detectado valores atípicos en las ejecuciones de Make, con un máximo de 2,176 s, no es relevante.
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
@@ -126,7 +126,7 @@ En `check`, Just ha obtenido el menor tiempo medio (1,055 s), seguido de Make (1
 
 [Captura de `check`](capturas/benchmark-check.png)
 
-En `verify`, Just ha obtenido una media de 5,818 s, seguido de Make (5,891 s), Tusk (6,190 s) y Task (6,658 s). La diferencia entre Just y Make es de 0,073 s, inferior a la desviación típica de ambos. Hyperfine ha señalado valores atípicos en Just, con una ejecución de hasta 12,114 s.
+En `verify`, Just ha obtenido una media de 5,818 s, seguido de Make (5,891 s), Tusk (6,190 s) y Task (6,658 s). La diferencia entre Just y Make es de 0,073 s, inferior a la desviación típica de ambos. Hyperfine ha señalado valores atípicos en Just, con una ejecución de hasta 12,114 s aunque no la tendré en cuenta.
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
