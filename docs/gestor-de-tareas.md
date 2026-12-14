@@ -7,13 +7,6 @@ Para automatizar las tareas de AlpinismoHoy se han comparado cuatro gestores de 
 - [Just](https://github.com/jjavier2005/AlpinismoHoy/blob/d4e81659ceb9f7dc1eaa04faa0e438d6ee12c9e6/justfile)
 - [Tusk](https://github.com/jjavier2005/AlpinismoHoy/blob/d4e81659ceb9f7dc1eaa04faa0e438d6ee12c9e6/tusk.yml)
 
-Para repetir la comparativa, crea una copia de trabajo de ese commit y ejecuta allí los comandos de este documento.
-
-```bash
-git worktree add --detach ../AlpinismoHoy-benchmark d4e81659ceb9f7dc1eaa04faa0e438d6ee12c9e6
-cd ../AlpinismoHoy-benchmark
-```
-
 ## Criterios
 
 Se han tenido en cuenta los siguientes aspectos.
@@ -27,6 +20,8 @@ Se han tenido en cuenta los siguientes aspectos.
 ## Tareas automatizadas por los gestores
 
 La tarea `check` comprueba la sintaxis de los ficheros Go. Para comprobar el proyecto completo, `verify` ejecuta en orden `check`, `build`, `vet`, `test` y `deps`. Así se comprueban también la compilación, los errores habituales de Go, los tests y las dependencias del módulo.
+
+Al compilar o ejecutar los tests, Go descarga los módulos externos que necesita si faltan en la caché. AlpinismoHoy usa la biblioteca estándar y actualmente no declara dependencias externas.
 
 ## Instalación de Hyperfine
 
