@@ -51,57 +51,56 @@ Puede verse en detalle la configuración adicional de este proyecto en: [Ver det
 
 ## Automatización
 
-Con el objetivo de autmoatizar procesos de manera útil dentro del proyecto de AlpinismoHoy, se ha llevado a cabo la comparativa entre cuatro gestores de tareas diferentes:
-    - GNU Make.
-    - Task.
-    - Just.
-    - Mage.
+Para automatizar las tareas de AlpinismoHoy se han comparado cuatro gestores de tareas.
 
-### Criterios.
+- [GNU Make](Makefile)
+- [Task](Taskfile.yml)
+- [Just](justfile)
+- [Tusk](tusk.yml)
 
-Se compararan las herramientas seleccionadas en varios campos diferentes:
-    - Tiempo de ejecución.
-    - Tiempo de instalación.
-    - Tamaño del ejecutable.
-    - Complejidad de configuración.
-    - Requisitos de instalación.
-    - Detección de errores sintácticos.
-    - Propagación del error.
+### Criterios
 
-Sobretodo se tendrán en cuenta el tiempo de ejecución e instalación.
+Se han tenido en cuenta los siguientes aspectos.
 
-### Tareas automatizadas por los Task manager.
+- Tiempo de ejecución de `check` y `verify`.
+- Requisitos y tiempo de instalación.
+- Tamaño del ejecutable.
+- Número de líneas de configuración necesarias para definir las tareas.
+- Propagación de los errores de sintaxis detectados por `gofmt`.
 
-Se automatizarán la comprobación de la sintaxis, las dependencias, chequeo de errores comunes, compilación y tests.
+### Tareas automatizadas por los gestores
 
-### Herramienta para benchmark del rendimiento de cada opción.
+La tarea `check` comprueba la sintaxis de los ficheros Go. Para comprobar el proyecto completo, `verify` ejecuta en orden `check`, `build`, `vet`, `test` y `deps`. Así se comprueban también la compilación, los errores habituales de Go, los tests y las dependencias del módulo.
 
-Se usará hyperfine.
+### Instalación de Hyperfine
 
-#### Instalación de hyperfine.
+Se ha utilizado Hyperfine para medir los tiempos de ejecución y `time` para cronometrar la instalación de Tusk.
 
 ```bash
 sudo apt update
 sudo apt install -y hyperfine time
 ```
-### Instalación de los task managers.
 
-Los instalaremos midiendo su tiempo de instalación, aunque no es una medida relevante por que todos son muy parecidos y bajos.
+### Instalación de los gestores de tareas
 
-#### GNU Make.
+GNU Make, Task y Just ya estaban instalados en el equipo, por lo que solo se ha medido el tiempo de instalación de Tusk.
+
+#### GNU Make
+
 ```bash
 sudo -v
 /usr/bin/time -p sudo apt install -y make
+make --version
 ```
+
 #### Task
 
-Un gestor de tareas escrito en Go que permite automatizar comandos mediante un yaml.
+Task es un gestor de tareas escrito en Go que permite automatizar comandos mediante un fichero YAML. Se puede instalar con Go.
 
-A partir de go:
 ```bash
-/usr/bin/time -p go install github.com/go-task/task/v3/cmd/task@latest
+/usr/bin/time -p go install github.com/go-task/task/v3/cmd/task@v3.55.0
 
-#Luego añadimos el directorio de ejecutables de go al path de nuestra terminal:
+# Añadimos el directorio de ejecutables de Go al PATH
 export PATH="$PATH:$(go env GOPATH)/bin"
 
 task --version
@@ -109,59 +108,92 @@ task --version
 
 #### Just
 
-Un gestor de comandos escrito en rust, está inspirado en Make.
+Just es un gestor de comandos escrito en Rust e inspirado en Make.
 
 ```bash
 /usr/bin/time -p sudo apt install -y just
 just --version
 ```
 
-#### Mage
+#### Tusk
 
-Es otro gestor de tareas escrito en Go, que permite definir las tareas usando als funciones de Go.
+[Tusk](https://github.com/rliebz/tusk) es un gestor de tareas escrito en Go. Se ha incluido en la comparativa porque permite instalarlo con el propio Go del proyecto y reutilizar las tareas definidas en un fichero YAML.
+
+En [tusk.yml](tusk.yml) cada tarea tiene un apartado `run` con el comando que ejecuta. En el caso de `verify`, se hace referencia a cada tarea con `task` para ejecutarlas en orden y parar si alguna falla.
 
 ```bash
-/usr/bin/time -p go install github.com/magefile/mage@latest
+/usr/bin/time -p go install github.com/rliebz/tusk@v0.8.1
 
-#Añadir los ejecutables de Go al PATH:
+# Añadimos el directorio de ejecutables de Go al PATH
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-mage -version
+tusk --version
+```
+
+La instalación de Tusk tardó 26,98 segundos. Desde la raíz del proyecto se pueden ejecutar las dos tareas de la comparativa.
+
+```bash
+tusk check
+tusk verify
 ```
 
 ### Resultados de la comparación
 
-Tras realizar las pruebas con los cuatro gestores de tareas, se han obtenido los siguientes resultados:
+Las pruebas se han realizado desde la raíz de AlpinismoHoy en Ubuntu 24.04.3 LTS sobre WSL 2, con Go 1.27.4, Hyperfine 1.18.0, GNU Make 4.3, Task 3.55.0, Just 1.21.0 y Tusk 0.8.1.
+
+En este equipo Go y Task están instalados mediante Snap. Para medir directamente los ejecutables se han añadido sus directorios al principio del `PATH` de la terminal.
+
+```bash
+export PATH="/snap/go/current/bin:/snap/task/current:$PATH:$(go env GOPATH)/bin"
+```
 
 #### Tiempo de ejecución
 
-Para medir el rendimiento se ha utilizado Hyperfine, realizando 30 ejecuciones de las tarea `check` y `verify` y 5 ejecuciones previas de calentamiento por cada herramienta.
+Se han realizado 5 ejecuciones de calentamiento y 30 mediciones por cada tarea y gestor con Hyperfine.
 
-GNU Make ha obtenido el menor tiempo medio de ejecución en `check` (1,631 segundos), seguido de Just (1,654 segundos). La diferencia entre ambos es prácticamente despreciable. Por otro lado, Task y Mage presentan tiempos de ejecución considerablemente superiores, de 3,544 y 5,420 segundos respectivamente.
+```bash
+hyperfine --warmup 5 --runs 30 --export-markdown docs/benchmark-check.md \
+  'make check' 'task check' 'just check' 'tusk check'
 
-En el caso de `verify` ha sido Just.
+hyperfine --warmup 5 --runs 30 --export-markdown docs/benchmark-verify.md \
+  'make verify' 'task verify' 'just verify' 'tusk verify'
+```
+
+En `check`, Just ha obtenido el menor tiempo medio (1,055 s), seguido de Make (1,211 s), Tusk (1,292 s) y Task (2,643 s). Hyperfine ha detectado valores atípicos en las ejecuciones de Make, con un máximo de 2,176 s.
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
-| `make check` | 1.631 ± 0.194 | 1.407 | 2.061 | 1.00 |
-| `task check` | 3.544 ± 0.763 | 2.969 | 6.191 | 2.17 ± 0.53 |
-| `just check` | 1.654 ± 0.151 | 1.430 | 2.214 | 1.01 ± 0.15 |
-| `mage check` | 5.420 ± 0.305 | 4.863 | 6.079 | 3.32 ± 0.44 |
+| `make check` | 1.211 ± 0.283 | 1.041 | 2.176 | 1.15 ± 0.28 |
+| `task check` | 2.643 ± 0.189 | 2.436 | 3.114 | 2.51 ± 0.24 |
+| `just check` | 1.055 ± 0.066 | 0.971 | 1.269 | 1.00 |
+| `tusk check` | 1.292 ± 0.071 | 1.224 | 1.622 | 1.22 ± 0.10 |
+
+[Captura de `check`](docs/capturas/benchmark-check.png) · [Tabla de Hyperfine](docs/benchmark-check.md)
+
+En `verify`, Just ha obtenido una media de 5,818 s, seguido de Make (5,891 s), Tusk (6,190 s) y Task (6,658 s). La diferencia entre Just y Make es de 0,073 s, inferior a la desviación típica de ambos. Hyperfine ha señalado valores atípicos en Just, con una ejecución de hasta 12,114 s.
 
 | Command | Mean [s] | Min [s] | Max [s] | Relative |
 |:---|---:|---:|---:|---:|
-| `make verify` | 8.374 ± 0.995 | 6.927 | 10.974 | 1.13 ± 0.14 |
-| `task verify` | 9.331 ± 0.508 | 8.724 | 10.916 | 1.26 ± 0.08 |
-| `just verify` | 7.435 ± 0.263 | 7.074 | 8.121 | 1.00 |
-| `mage verify` | 11.981 ± 0.896 | 10.786 | 14.302 | 1.61 ± 0.13 |
+| `make verify` | 5.891 ± 1.011 | 4.801 | 8.836 | 1.01 ± 0.36 |
+| `task verify` | 6.658 ± 0.633 | 6.115 | 8.955 | 1.14 ± 0.37 |
+| `just verify` | 5.818 ± 1.780 | 4.609 | 12.114 | 1.00 |
+| `tusk verify` | 6.190 ± 0.789 | 5.317 | 9.023 | 1.06 ± 0.35 |
 
-[Captura de los resultados](docs/capturas/benchmark-check.png)
+[Captura de `verify`](docs/capturas/benchmark-verify.png) · [Tabla de Hyperfine](docs/benchmark-verify.md)
 
 #### Tamaño del ejecutable
 
 Se ha comparado el tamaño de los ejecutables de cada herramienta, ya que interesa reducir el espacio ocupado por las dependencias del proyecto, especialmente de cara al futuro uso de contenedores.
 
-Make tiene el ejecutable más pequeño de todos. 
+Se ha localizado cada ejecutable con `command -v` y se ha medido su tamaño en bytes con `stat`. Make tiene el ejecutable más pequeño (259.808 bytes), seguido de Just (3.639.904), Tusk (8.200.075) y Task (57.192.608).
+
+```bash
+for gestor in make task just tusk; do
+  ejecutable=$(command -v "$gestor")
+  stat -Lc '%s bytes  %n' "$ejecutable"
+  du -hL "$ejecutable"
+done
+```
 
 [Tamaños de los ejecutables](docs/capturas/tamano.png)
 
@@ -169,16 +201,24 @@ Make tiene el ejecutable más pequeño de todos.
 
 Se ha comparado el número de líneas no vacías necesarias para implementar las mismas tareas en los cuatro gestores.
 
-Just y make ganan con resultados muy parecidos (11 y 12).
+```bash
+grep -c '[^[:space:]]' Makefile Taskfile.yml justfile tusk.yml
+```
 
-Just permite definir las tareas de forma sencilla y concisa, sin necesidad de utilizar declaraciones adicionales como `.PHONY` en Make. Por otro lado, Task necesita una estructura YAML y Mage requiere definir las tareas mediante funciones de Go.
+Just necesita 11 líneas, Make 17, Tusk 18 y Task 27. En Make se incluyen la declaración `.PHONY` y la selección del dispositivo de salida según el sistema operativo. Tusk y Task utilizan YAML. Para cada tarea sencilla Tusk permite escribir el comando en la misma línea que `run`, mientras que en Task se ha definido una lista de comandos bajo `cmds`.
+
+[Recuento de líneas de configuración](docs/capturas/lineas.png)
 
 #### Gestión de errores
 
-Se ha introducido un error sintáctico en un archivo Go para comprobar que los gestores son capaces de detectar y comunicar los errores producidos durante la ejecución de la tarea `check`.
+En un directorio temporal se han copiado los cuatro ficheros de tareas y se ha creado un fichero `ejemplo.go` con una declaración de función incompleta en la segunda línea. Al ejecutar `check` con cada gestor, los cuatro han mostrado el error que señala `gofmt` en esa línea.
+
+Se ha comprobado el código de salida con `$?` después de cada ejecución. Make, Just y Tusk han devuelto 2. Task ha mostrado el código 2 de `gofmt` y ha devuelto 201. En los cuatro casos se puede detectar el fallo desde la terminal.
+
+[Prueba con un error de sintaxis](docs/capturas/errores.png)
 
 ### Elección del gestor de tareas
 
-Finalmente, se ha decidido escoger **make** como gestor de tareas para AlpinismoHoy. Aunque just presenta un tiempo de ejecución ligeramente inferior, la diferencia es mínima y make permite definir las tareas mediante una sintaxis sencilla y con un ejecutable más pequeño que es apropiado para las necesidades del proyecto..
+Se ha escogido **GNU Make** para AlpinismoHoy. Just ha obtenido las medias más bajas, pero la diferencia con Make al ejecutar todas las comprobaciones ha sido de 0,073 s. Para la automatizavción se ha dado más peso al tamaño del ejecutable. El de Make ocupa 259.808 bytes, unas 14 veces menos que el de Just.
 
-Ejecuta `make check` para comprobación sintáctica o `make verify` para ejecutar todas las comprobaciones automáticas descritas.
+Ejecuta `make check` para comprobar la sintaxis o `make verify` para ejecutar todas las comprobaciones automáticas descritas.

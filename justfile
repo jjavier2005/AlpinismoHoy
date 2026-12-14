@@ -1,5 +1,5 @@
 check:
-    gofmt -e -l .
+    gofmt -e . > /dev/null
 
 build:
     go build ./...

@@ -7,7 +7,7 @@ tasks:
 
   check:
     cmds:
-      - gofmt -e -l .
+      - gofmt -e . > /dev/null
 
   build:
     cmds:
