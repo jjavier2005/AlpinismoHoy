@@ -1,7 +1,13 @@
 .PHONY: check build vet test deps verify
 
+ifeq ($(OS),Windows_NT)
+NULL_DEVICE := NUL
+else
+NULL_DEVICE := /dev/null
+endif
+
 check:
-	gofmt -e -l . 
+	gofmt -e . > $(NULL_DEVICE)
 
 build:
 	go build ./...
