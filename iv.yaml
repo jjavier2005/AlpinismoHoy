@@ -1,7 +1,5 @@
 lenguaje: go
 
-automatizar:
-  fichero: Makefile
-  orden: make
+automatizar: {fichero: Makefile, orden: make}
 
 entidad: internal/alpinismo/boletin.go
