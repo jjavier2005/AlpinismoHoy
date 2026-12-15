@@ -51,7 +51,11 @@ Puede verse en detalle la configuración adicional de este proyecto en: [Ver det
 
 ## Automatización
 
-Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta estos comandos desde la raíz del proyecto.
+Como gestor de dependencias se usará el predeterminado para el lenguaje go, `go modules`, que usa el archivo [go.mod](./go.mod) para declarar las dependencias.
+
+Como gestor de tareas se elegió `GNU make`.
+
+Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta estos comandos desde la raíz del proyecto:
 
 - `make check` comprueba la sintaxis de los ficheros Go.
 - `make build` comprueba la correcta compilación y dependencias si las hubiera.
