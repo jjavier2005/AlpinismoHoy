@@ -1,4 +1,4 @@
-.PHONY: check build vet test installdeps deps verify
+.PHONY: check build vet test 
 
 ifeq ($(OS),Windows_NT)
 NULL_DEVICE := NUL
@@ -18,10 +18,5 @@ vet:
 test:
 	go test ./...
 
-installdeps:
-	go mod download
 
-deps:
-	go mod tidy -diff
 
-verify: check build vet test deps

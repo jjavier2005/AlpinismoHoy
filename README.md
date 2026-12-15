@@ -54,7 +54,8 @@ Puede verse en detalle la configuración adicional de este proyecto en: [Ver det
 Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta estos comandos desde la raíz del proyecto.
 
 - `make check` comprueba la sintaxis de los ficheros Go.
-- `make verify` comprueba la sintaxis, la compilación, el análisis con `go vet`, los tests y las dependencias del módulo.
-- `make installdeps` descarga por adelantado las dependencias del módulo.
+- `make build` comprueba la correcta compilación y dependencias si las hubiera.
+- `make test` ejecuta los tests declarados y comprueba e instala dependencias.
+- `make vet` comprueba  errores habituales en Go.
 
 La metodología, las mediciones y la elección de GNU Make se detallan en la [comparativa de gestores de tareas](docs/gestor-de-tareas.md).

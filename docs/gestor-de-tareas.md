@@ -11,7 +11,7 @@ Para automatizar las tareas de AlpinismoHoy se han comparado cuatro gestores de 
 
 Se han tenido en cuenta los siguientes aspectos.
 
-- Tiempo de ejecución de `check` y `verify`.
+- Tiempo de ejecución de `check`.
 - Requisitos y tiempo de instalación.
 - Tamaño del ejecutable.
 - Número de líneas de configuración necesarias para definir las tareas.
@@ -19,7 +19,7 @@ Se han tenido en cuenta los siguientes aspectos.
 
 ## Tareas automatizadas por los gestores
 
-La tarea `check` comprueba la sintaxis de los ficheros Go. Para comprobar el proyecto completo, `verify` ejecuta en orden `check`, `build`, `vet`, `test` y `deps`. Así se comprueban también la compilación, los errores habituales de Go, los tests y las dependencias del módulo.
+La tarea `check` comprueba la sintaxis de los ficheros Go. Para comprobar el proyecto completo, existen también `check`, `build`, `vet` y `test`. Así se comprueban también la compilación, los errores habituales de Go y los tests .
 
 Al compilar o ejecutar los tests, Go descarga los módulos externos que necesita si faltan en la caché. AlpinismoHoy usa la biblioteca estándar y actualmente no declara dependencias externas.
 
@@ -70,7 +70,7 @@ just --version
 
 [Tusk](https://github.com/rliebz/tusk) es un gestor de tareas escrito en Go. Se ha incluido en la comparativa porque permite instalarlo con el propio Go del proyecto y reutilizar las tareas definidas en un fichero YAML.
 
-En `tusk.yml` cada tarea tiene un apartado `run` con el comando que ejecuta. En el caso de `verify`, se hace referencia a cada tarea con `task` para ejecutarlas en orden y parar si alguna falla.
+En `tusk.yml` cada tarea tiene un apartado `run` con el comando que ejecuta. 
 
 ```bash
 /usr/bin/time -p go install github.com/rliebz/tusk@v0.8.1
@@ -85,7 +85,6 @@ La instalación de Tusk tardó 26,98 segundos. Desde la raíz de la copia de tra
 
 ```bash
 tusk check
-tusk verify
 ```
 
 ## Resultados de la comparación
@@ -105,9 +104,6 @@ Se han realizado 5 ejecuciones de calentamiento y 30 mediciones por cada tarea y
 ```bash
 hyperfine --warmup 5 --runs 30 --export-markdown "/tmp/benchmark-check.md" \
   'make check' 'task check' 'just check' 'tusk check'
-
-hyperfine --warmup 5 --runs 30 --export-markdown "/tmp/benchmark-verify.md" \
-  'make verify' 'task verify' 'just verify' 'tusk verify'
 ```
 
 En `check`, Just ha obtenido el menor tiempo medio (1,055 s), seguido de Make (1,211 s), Tusk (1,292 s) y Task (2,643 s). Hyperfine ha detectado valores atípicos en las ejecuciones de Make, con un máximo de 2,176 s, no es relevante.
@@ -120,17 +116,6 @@ En `check`, Just ha obtenido el menor tiempo medio (1,055 s), seguido de Make (1
 | `tusk check` | 1.292 ± 0.071 | 1.224 | 1.622 | 1.22 ± 0.10 |
 
 [Captura de `check`](capturas/benchmark-check.png)
-
-En `verify`, Just ha obtenido una media de 5,818 s, seguido de Make (5,891 s), Tusk (6,190 s) y Task (6,658 s). La diferencia entre Just y Make es de 0,073 s, inferior a la desviación típica de ambos. Hyperfine ha señalado valores atípicos en Just, con una ejecución de hasta 12,114 s aunque no la tendré en cuenta.
-
-| Command | Mean [s] | Min [s] | Max [s] | Relative |
-|:---|---:|---:|---:|---:|
-| `make verify` | 5.891 ± 1.011 | 4.801 | 8.836 | 1.01 ± 0.36 |
-| `task verify` | 6.658 ± 0.633 | 6.115 | 8.955 | 1.14 ± 0.37 |
-| `just verify` | 5.818 ± 1.780 | 4.609 | 12.114 | 1.00 |
-| `tusk verify` | 6.190 ± 0.789 | 5.317 | 9.023 | 1.06 ± 0.35 |
-
-[Captura de `verify`](capturas/benchmark-verify.png)
 
 ### Tamaño del ejecutable
 
