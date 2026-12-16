@@ -56,7 +56,7 @@ Como gestor de tareas se elegió `GNU make`.
 Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta estos comandos desde la raíz del proyecto:
 
 - `make check` comprueba la sintaxis de los ficheros Go.
-- `make build` comprueba la correcta compilación y dependencias si las hubiera.
+- `make install` Instala las dependencias si las hubiera.
 - `make test` ejecuta los tests declarados y comprueba e instala dependencias.
 
 La metodología, las mediciones y la elección de GNU Make se detallan en la [comparativa de gestores de tareas](docs/eleccion-gestores.md).
