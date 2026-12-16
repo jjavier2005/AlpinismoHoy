@@ -1,4 +1,4 @@
-.PHONY: check build test 
+.PHONY: check build test install
 
 ifeq ($(OS),Windows_NT)
 NULL_DEVICE := NUL

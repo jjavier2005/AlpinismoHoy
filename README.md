@@ -57,6 +57,7 @@ Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta e
 
 - `make check` comprueba la sintaxis de los ficheros Go.
 - `make install` Instala las dependencias si las hubiera.
+- `make build` Compila e instala dependencias en caso de que las haya.
 - `make test` ejecuta los tests declarados y comprueba e instala dependencias.
 
 La metodología, las mediciones y la elección de GNU Make se detallan en la [comparativa de gestores de tareas](docs/eleccion-gestores.md).
