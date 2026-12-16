@@ -1,4 +1,4 @@
-.PHONY: check build vet test 
+.PHONY: check build test 
 
 ifeq ($(OS),Windows_NT)
 NULL_DEVICE := NUL
@@ -11,9 +11,6 @@ check:
 
 build:
 	go build ./...
-
-vet:
-	go vet ./...
 
 test:
 	go test ./...

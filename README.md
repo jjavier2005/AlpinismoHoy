@@ -26,7 +26,7 @@ Para la obtención de los datos, trataremos de construir una representación del
 
 He reunido las siguientes fuentes:
 
-- [AEMET](docs/datosEjemplo.txt) -> Mediante la API _OpenData_ de _AEMET_ se pueden obtener datos meteorológicos de los muicipios mas cercanos y estaciones de manera periódica, estos son los datos de Torres, el municipio que más nos interesa.
+- `AEMET` -> Mediante la API _OpenData_ de _AEMET_ se pueden obtener datos meteorológicos de los muicipios mas cercanos y estaciones de manera periódica, estos son los datos de Torres, el municipio que más nos interesa.
 
 - [Copernicus](https://land.copernicus.eu/en/products/snow/snow-cover-extent-europe-v1-0-500m) -> [Fotografía](media/sierra_nevada_26_06.png) de alta resolución por satelite de Copernicus de la capa de nieve y [API estadística.](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Statistical.html)
 
@@ -51,8 +51,6 @@ Puede verse en detalle la configuración adicional de este proyecto en: [Ver det
 
 ## Automatización
 
-Como gestor de dependencias se usará el predeterminado para el lenguaje go, `go modules`, que usa el archivo [go.mod](./go.mod) para declarar las dependencias.
-
 Como gestor de tareas se elegió `GNU make`.
 
 Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta estos comandos desde la raíz del proyecto:
@@ -60,6 +58,5 @@ Se requiere Go 1.27.3 o posterior y GNU Make disponibles en el `PATH`. Ejecuta e
 - `make check` comprueba la sintaxis de los ficheros Go.
 - `make build` comprueba la correcta compilación y dependencias si las hubiera.
 - `make test` ejecuta los tests declarados y comprueba e instala dependencias.
-- `make vet` comprueba  errores habituales en Go.
 
-La metodología, las mediciones y la elección de GNU Make se detallan en la [comparativa de gestores de tareas](docs/gestor-de-tareas.md).
+La metodología, las mediciones y la elección de GNU Make se detallan en la [comparativa de gestores de tareas](docs/eleccion-gestores.md).
