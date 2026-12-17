@@ -2,7 +2,7 @@
 
 ## Gestor de dependencias.
 
-Go ya incorpora de base su porpio gestor de dependencias, este trabaja con `go.mod` y `go.sum`. Dicho gestor de dependencias las cubre con la propia instalación. En caso de que AlpinismoHoy crezca `Go modules` cubre las necesidades, por lo que será el usado.
+Go ya incorpora de base su propio gestor de dependencias, este trabaja con `go.mod` y `go.sum`. Dicho gestor de dependencias las cubre con la propia instalación. En caso de que AlpinismoHoy crezca `Go modules` cubre las necesidades, por lo que será el usado.
 
 
 ## Gestor de tareas.
@@ -16,7 +16,7 @@ Para automatizar las tareas de AlpinismoHoy se han comparado cuatro gestores de 
 
 ## Criterios
 
-El criterio principal es el tiempo de instalación del gestor en un entorno nuevo, pues esta será la tarea que se realizará en objetivos posteriores. También se tienen en cuenta los requisitos de instalación y el tiempo de ejecución de `check`.
+El criterio principal es el tiempo de instalación del gestor en un entorno nuevo, pues esta será la tarea que se realizará en objetivos posteriores y el tiempo de ejecución de `check`.
 
 ## Tareas automatizadas por los gestores
 
