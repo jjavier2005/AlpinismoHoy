@@ -1,4 +1,4 @@
 lenguaje: go
 entidad: internal/alpinismo/boletin.go
 
-test:
+test: internal/alpinismo/boletin_test.go
