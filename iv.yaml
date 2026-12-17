@@ -1,5 +1,6 @@
 lenguaje: go
+entidad: internal/alpinismo/boletin.go
 
 automatizar: {fichero: Makefile, orden: make}
 
-entidad: internal/alpinismo/boletin.go
+test: internal/alpinismo/boletin_test.go
