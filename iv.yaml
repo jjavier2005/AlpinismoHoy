@@ -1,4 +1,7 @@
 lenguaje: go
+
 entidad: internal/alpinismo/boletin.go
+
+automatizar: {fichero: Makefile, orden: make}
 
 test: internal/alpinismo/boletin_test.go
